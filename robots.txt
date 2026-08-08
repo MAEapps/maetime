@@ -1,0 +1,5 @@
+# Search-engine policy for MAE Time.
+User-agent: *
+Allow: /
+
+Sitemap: https://themayukhg.github.io/MAE-Time/sitemap.xml

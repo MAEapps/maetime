@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <!-- MAE Time is a zero-build static site, ready for its own GitHub Pages repository. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MAE Time is a terminal-first time suite for Windows. Start timers, focus with Pomodoro, use a stopwatch, print calendars, and open the Dynamic Island only when you ask." />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://themayukhg.github.io/MAE-Time/" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <script>
+      if (window.location.protocol !== "file:") {
+        document.write('<link rel="manifest" href="manifest.webmanifest" />');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MAE Time — Time for terminals" />
+    <meta property="og:description" content="Timers, Pomodoro, stopwatch, calendar, and an optional Dynamic Island. One command, one clean response." />
+    <meta property="og:url" content="https://themayukhg.github.io/MAE-Time/" />
+    <meta property="og:image" content="https://themayukhg.github.io/MAE-Time/assets/images/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MAE Time — Time for terminals" />
+    <meta name="twitter:description" content="One command, one clean response." />
+    <meta name="twitter:image" content="https://themayukhg.github.io/MAE-Time/assets/images/og-card.svg" />
+    <title>MAE Time — Time for terminals</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script defer src="assets/js/apps.js"></script>
+    <script defer src="assets/js/app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MAE Time",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows",
+        "isAccessibleForFree": true,
+        "license": "https://github.com/TheMayukhG/MAE-Time/blob/main/LICENSE",
+        "url": "https://github.com/TheMayukhG/MAE-Time",
+        "description": "A terminal-first time suite with timers, Pomodoro, stopwatch, calendar, and an optional Dynamic Island."
+      }
+    </script>
+  </head>
+  <body data-mae-app="time">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-loader" aria-hidden="true"><span>MAE / TIME</span><i></i></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor-light" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="MAE Time home">
+          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 21.5V10.5L16 4l12 6.5v11L16 28 4 21.5Z" /><path d="M10 17.5v-3l6-3.2 6 3.2v3l-6 3.2-6-3.2Z" /><path class="clock-hand" d="M16 14v5m0 0 3 2" /></svg>
+          <span>MAE / Time</span>
+        </a>
+        <div class="app-switcher" data-app-switcher>
+          <button class="app-switcher-trigger" type="button" aria-expanded="false" aria-haspopup="true"><span data-current-app>MAE Time</span><span aria-hidden="true">⌄</span></button>
+          <div class="app-switcher-menu" data-app-menu role="menu" aria-label="MAE applications"></div>
+        </div>
+        <div class="nav-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#docs">Docs</a>
+          <a href="https://github.com/TheMayukhG/MAE-Time" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="nav-install" href="#install">Install</a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: system. Change theme"><span aria-hidden="true">◐</span><span class="sr-only" data-theme-label>System</span></button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="top" class="hero section container" aria-labelledby="hero-title">
+        <p class="eyebrow reveal">Open source · Windows · CLI</p>
+        <h1 id="hero-title" class="hero-title"><span class="reveal-text">MAE</span><span class="reveal-text">Time<span class="period">.</span></span></h1>
+        <div class="hero-bottom">
+          <div class="hero-copy reveal"><p>Time for people<br />who live in terminals.</p><p class="quiet">Start. Focus. Continue.<br />No dashboard. No clutter.</p></div>
+          <div class="hero-actions reveal"><a class="button button-primary magnetic" href="#install">Get started <span aria-hidden="true">↓</span></a><a class="button button-quiet magnetic" href="#docs">See commands <span aria-hidden="true">↘</span></a></div>
+        </div>
+        <a class="scroll-cue" href="#install" aria-label="Scroll to installation"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
+        <div class="terminal hero-terminal reveal-card" aria-label="Animated timer terminal demonstration">
+          <div class="terminal-bar"><span></span><span></span><span></span><b>PowerShell</b><em>— □ ×</em></div>
+          <div class="terminal-body" aria-live="polite"><p><mark>PS C:\Users\mayukh&gt;</mark> <span data-hero-command></span><i class="caret"></i></p><div data-hero-output></div></div>
+        </div>
+      </section>
+
+      <section id="install" class="install section container" aria-labelledby="install-title">
+        <div class="section-heading">
+          <p class="eyebrow reveal">Install once</p>
+          <h2 id="install-title" class="display reveal-text">One command.<br />Then <em>time</em>.</h2>
+          <p class="section-intro reveal">MAE Time installs into its own ecosystem sandbox, adds its routes to the shared MAE namespace, and leaves you with one small command surface.</p>
+        </div>
+        <div class="command-stack">
+          <article class="command-block reveal-card">
+            <div class="command-meta"><span>01 / Install MAE Time</span><span>PowerShell</span></div>
+            <pre><code><span class="token-function">irm</span> <span class="token-url">https://raw.githubusercontent.com/TheMayukhG/MAE-Time/main/scripts/install.ps1</span> <span class="token-operator">|</span> <span class="token-function">iex</span></code></pre>
+            <button class="copy-button" type="button" data-copy="irm https://raw.githubusercontent.com/TheMayukhG/MAE-Time/main/scripts/install.ps1 | iex" aria-label="Copy install command"><span data-copy-label>Copy</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0 1 1h3" /></svg></button>
+          </article>
+          <div class="command-pair">
+            <article class="command-block compact reveal-card"><div class="command-meta"><span>02 / Close cleanly</span><span>Daemon + Island</span></div><pre><code><span class="token-function">mae time close</span></code></pre><button class="copy-button" type="button" data-copy="mae time close" aria-label="Copy close command"><span data-copy-label>Copy</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0 1 1h3" /></svg></button></article>
+            <article class="command-block compact reveal-card"><div class="command-meta"><span>03 / Remove</span><span>PowerShell</span></div><pre><code><span class="token-function">irm</span> <span class="token-url">…/uninstall.ps1</span> <span class="token-operator">|</span> <span class="token-function">iex</span></code></pre><button class="copy-button" type="button" data-copy="irm https://raw.githubusercontent.com/TheMayukhG/MAE-Time/main/scripts/uninstall.ps1 | iex" aria-label="Copy uninstall command"><span data-copy-label>Copy</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0 1 1h3" /></svg></button></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" aria-label="MAE Time features">
+        <article class="story-panel section" data-story>
+          <div class="container story-grid">
+            <div><p class="eyebrow">01 / Count down</p><h2 class="feature-title">Timers.<br /><em>Named naturally.</em></h2><p class="feature-description">Type duration first or last. MAE Time understands <code>10m laundry</code>, <code>study 30m</code>, hours, minutes, and seconds—then gets out of your way.</p></div>
+            <div class="timer-visual" aria-label="Timer demonstration"><div class="timer-ring" data-timer-ring><span data-timer-value>25:00</span></div><p><mark>›</mark> mae timer 25m deep work</p><small>Deep work · active in the background</small></div>
+          </div>
+        </article>
+        <article class="story-panel section" data-story>
+          <div class="container story-grid">
+            <div><p class="eyebrow">02 / Keep a rhythm</p><h2 class="feature-title">Pomodoro.<br /><em>Without ceremony.</em></h2><p class="feature-description">Start a focused 25-minute cycle, skip when life changes, or stop cleanly. MAE Time moves from focus to short and long breaks without turning your terminal into an app.</p></div>
+            <div class="pomodoro-visual" aria-label="Pomodoro example"><span>FOCUS / CYCLE 01</span><strong>25:00</strong><i></i><p>mae pomodoro start</p><small>skip · stop</small></div>
+          </div>
+        </article>
+        <article class="story-panel section" data-story>
+          <div class="container story-grid">
+            <div><p class="eyebrow">03 / Optional by design</p><h2 class="feature-title">Dynamic<br /><em>Island.</em></h2><p class="feature-description">A calm, top-edge view for when you want time visible. Launch or hide it with one command. No permanent window, no visual noise, no obligation to look at it.</p></div>
+            <div class="island-stage" aria-label="Dynamic Island demonstration"><div class="island"><span class="island-dot"></span><b>Deep work</b><strong>24:32</strong><i></i><small>+2 timers</small></div><p><mark>›</mark> mae island</p></div>
+          </div>
+        </article>
+        <article class="story-panel section" data-story>
+          <div class="container story-grid">
+            <div><p class="eyebrow">04 / Plain information</p><h2 class="feature-title">Stopwatch.<br /><em>Calendar.</em></h2><p class="feature-description">Start, stop, lap, and reset a stopwatch. Print a clean monthly calendar directly in the shell. Use the interface you already have.</p></div>
+            <div class="calendar-visual" aria-label="Terminal calendar example"><div class="calendar-head">AUG 2026</div><div class="calendar-days">SU MO TU WE TH FR SA<br /><span>                   01</span><br />02 03 04 05 06 07 08<br />09 10 11 12 13 14 15<br />16 17 18 19 20 21 22</div><p><mark>›</mark> mae calendar august 2026</p></div>
+          </div>
+        </article>
+        <article class="story-panel section" data-story>
+          <div class="container centered-feature"><p class="eyebrow">05 / Never hunt a timer</p><h2 class="massive-title">List it.<br /><span>Cancel it.</span><br /><span>Close it.</span></h2><p class="feature-description">Use <code>mae timers</code> for a clean snapshot. Cancel one timer by name. When your day is done, <code>mae time close</code> stops the daemon and closes the Island.</p></div>
+        </article>
+      </section>
+
+      <section id="how-it-works" class="architecture section" aria-labelledby="architecture-title">
+        <div class="container architecture-inner">
+          <p class="eyebrow reveal">06 / How it works</p>
+          <h2 id="architecture-title" class="display reveal-text">Quietly<br /><em>on time.</em></h2>
+          <div class="architecture-flow reveal-card" aria-label="MAE Time command flow from terminal to router, Time sandbox, local daemon, and local state">
+            <div class="flow-node">Your terminal</div><div class="flow-arrow"><i></i></div><div class="flow-node emphasis">MAE router</div><div class="flow-arrow"><i></i></div><div class="flow-node emphasis">Time sandbox</div><div class="flow-arrow"><i></i></div><div class="flow-node">localhost daemon</div><div class="flow-arrow"><i></i></div><div class="flow-node">local state</div>
+          </div>
+          <div class="architecture-notes reveal-card">
+            <article><span>01</span><h3>One command surface</h3><p>Flat <code>mae</code> commands route directly to the Time application.</p></article>
+            <article><span>02</span><h3>Background state</h3><p>Timers and focus sessions keep moving after your shell has returned.</p></article>
+            <article><span>03</span><h3>Local only</h3><p>The daemon talks over localhost and writes its active state on your machine.</p></article>
+            <article><span>04</span><h3>Optional interface</h3><p>The Dynamic Island appears only when you launch it, then hides when you are done.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="data section container" aria-labelledby="data-title">
+        <p class="eyebrow reveal">07 / Your data, yours</p>
+        <h2 id="data-title" class="data-title reveal-text">Local state.<br /><em>Clear ownership.</em></h2>
+        <p class="data-copy reveal">MAE Time keeps its user data under <code>Documents\MAE-userdata\time\</code>. Active runtime state stays inside the MAE Core run directory. There is no account to create and no cloud calendar to reconcile.</p>
+        <a class="text-link magnetic reveal" href="#install">Install MAE Time <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section id="docs" class="docs section container" aria-labelledby="docs-title">
+        <div class="docs-heading"><div><p class="eyebrow reveal">Reference</p><h2 id="docs-title" class="display reveal-text">The time<br /><em>you keep.</em></h2></div><p class="section-intro reveal">Every available Time command, kept small and predictable. Select one for the detail.</p></div>
+        <div class="command-library" data-command-library aria-label="MAE Time command reference"></div>
+      </section>
+
+      <section class="playground section container" aria-labelledby="playground-title">
+        <div class="playground-copy"><p class="eyebrow reveal">Terminal playground</p><h2 id="playground-title" class="display reveal-text">Try a<br /><em>command.</em></h2><p class="section-intro reveal">A local visual simulation. Nothing you type leaves this page.</p><div class="prompt-chips" aria-label="Example commands"><button type="button" data-prompt="mae timer 25m deep work">mae timer 25m deep work</button><button type="button" data-prompt="mae pomodoro start">mae pomodoro start</button><button type="button" data-prompt="mae island">mae island</button><button type="button" data-prompt="mae timers">mae timers</button></div></div>
+        <div class="playground-terminal reveal-card" data-playground><div class="terminal-bar"><span></span><span></span><span></span><b>mae time</b><em>local demo</em></div><div class="playground-output" data-playground-output aria-live="polite"><p class="muted">MAE Time · terminal-first time suite</p><p class="muted">Type <kbd>mae help</kbd> to see available commands.</p></div><form class="terminal-input-row" data-playground-form><label class="sr-only" for="terminal-input">MAE Time command</label><span aria-hidden="true">›</span><input id="terminal-input" data-playground-input autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mae timer 25m deep work" /><button type="submit">Run <span aria-hidden="true">↵</span></button></form></div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <div class="footer-brand"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 21.5V10.5L16 4l12 6.5v11L16 28 4 21.5Z" /><path d="M10 17.5v-3l6-3.2 6 3.2v3l-6 3.2-6-3.2Z" /></svg><span>MAE / Time</span></a><p>Time for people who live in terminals.</p></div>
+      <div class="footer-links"><a href="https://github.com/TheMayukhG/MAE-Time" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/TheMayukhG/MAE-Time/blob/main/LICENSE" target="_blank" rel="noreferrer">License ↗</a><span>MAE Time · Windows</span></div>
+      <div class="footer-meta"><span>Built by <a href="https://github.com/TheMayukhG" target="_blank" rel="noreferrer">Mayukh ↗</a></span><span>Part of the <a href="https://themayukhg.github.io/CLIMusicPlayer/" target="_blank" rel="noreferrer">MAE ecosystem</a></span></div>
+    </footer>
+  </body>
+</html>

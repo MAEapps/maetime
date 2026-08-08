@@ -1,0 +1,10 @@
+{
+  "name": "MAE Time",
+  "short_name": "MAE Time",
+  "description": "Time for people who live in terminals.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [{ "src": "assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
